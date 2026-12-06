@@ -47,7 +47,7 @@
 
     main {
       width: 100%;
-      max-width: 420px;
+      max-width: 560px;
       background-color: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -58,49 +58,106 @@
       font-size: 1.5rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
-    p {
+    .subtitle {
       color: var(--muted);
       font-size: 0.95rem;
       margin-bottom: 1.5rem;
     }
 
-    a.project-link {
+    nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.875rem 1rem;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    a.project-link {
+      display: block;
+      padding: 1rem 1.125rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       text-decoration: none;
-      color: var(--accent);
-      font-weight: 500;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      color: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     a.project-link:hover,
     a.project-link:focus-visible {
       border-color: var(--accent);
-      color: var(--accent-hover);
       outline: none;
     }
 
-    .path {
+    .link-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .link-title {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.15s ease;
+    }
+
+    a.project-link:hover .link-title,
+    a.project-link:focus-visible .link-title {
+      color: var(--accent-hover);
+    }
+
+    .link-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.95rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .link-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .link-desc code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
     }
   </style>
 </head>
 <body>
   <main>
     <h1>Kubeia</h1>
-    <p>GitHub Pages home</p>
+    <p class="subtitle">GitHub Pages home</p>
     <nav aria-label="Projects">
       <a class="project-link" href="/bairstow/">
-        <span class="path">/bairstow</span>
-        <span aria-hidden="true">&rarr;</span>
+        <div class="link-header">
+          <span class="link-title">Bairstow's Basins</span>
+          <span class="link-meta">/bairstow <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <p class="link-desc">Interactive fractal viewer for Bairstow's method basins of attraction, reproducing all 42 examples from Alan R. Glasson's 1993 report alongside a custom polynomial lab and live orbit tracing.</p>
+      </a>
+
+      <a class="project-link" href="https://github.com/Kubeia/bairstow">
+        <div class="link-header">
+          <span class="link-title">Kubeia/bairstow</span>
+          <span class="link-meta">GitHub <span aria-hidden="true">&#8599;</span></span>
+        </div>
+        <p class="link-desc">Source code for the zero-dependency Web Worker fractal explorer, including the Mathews and Fr&ouml;berg remainder variants and mathematical verification test suite.</p>
+      </a>
+
+      <a class="project-link" href="https://github.com/Kubeia/bairstow-lean">
+        <div class="link-header">
+          <span class="link-title">Kubeia/bairstow-lean</span>
+          <span class="link-meta">GitHub <span aria-hidden="true">&#8599;</span></span>
+        </div>
+        <p class="link-desc">Complete, <code>sorry</code>-free Lean 4 + Mathlib formalisation of <em>Singularities in Bairstow's method</em> (Sofo &amp; Glasson, 2010), covering Jacobian singularities, bivariate Fibonacci remainders, and convergence rates.</p>
       </a>
     </nav>
   </main>
